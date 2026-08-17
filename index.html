@@ -143,6 +143,31 @@
   .trail-wrap { flex: 1; padding: 6px clamp(10px, 4vw, 18px) 28px; }
   .trail-svg { width: 100%; height: auto; display: block; }
 
+  /* ---------- Unit select ---------- */
+  .unit-grid { display: flex; flex-direction: column; gap: 14px; padding: 4px clamp(16px, 5vw, 24px) 28px; flex: 1; }
+  .unit-card {
+    position: relative; overflow: hidden; text-align: left; border: none; cursor: pointer;
+    font-family: inherit; color: #eafff9; border-radius: 20px; padding: 18px 20px;
+    box-shadow: 0 10px 24px var(--shadow-strong);
+  }
+  .unit-card.theme-teal { background: linear-gradient(135deg, var(--teal), var(--teal-deep)); }
+  .unit-card.theme-accent { background: linear-gradient(135deg, var(--accent), var(--accent-ink)); }
+  .unit-card::after {
+    content: ""; position: absolute; right: -30px; top: -30px; width: 130px; height: 130px;
+    background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 70%);
+  }
+  .unit-card .unit-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em;
+    background: rgba(255,255,255,0.2); border-radius: 8px; padding: 2px 8px; margin-bottom: 6px;
+  }
+  .unit-card .unit-icon { font-size: 1.7rem; line-height: 1; margin-bottom: 4px; }
+  .unit-card h3 { margin: 0 0 4px; font-size: 1.12rem; }
+  .unit-card p { margin: 0 0 10px; font-size: 0.83rem; opacity: 0.92; line-height: 1.5; }
+  .unit-card .unit-stars {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.78rem; font-weight: 800;
+    background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px;
+  }
+
   .node-btn { cursor: pointer; }
   .node-hit { fill: transparent; }
   .node-badge {
@@ -265,8 +290,8 @@
       <path d="M14 18c0-2 1.6-3.6 3.6-3.6" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
     </svg>
     <div class="title-block">
-      <h1 class="zh">文法特工隊</h1>
-      <p>助動詞 x Be動詞 任務地圖</p>
+      <h1 class="zh" id="headerTitle">文法特工隊</h1>
+      <p id="headerSubtitle">選擇任務單元，展開你的特訓！</p>
     </div>
     <div class="rank-chip">
       <div class="stars tabnum">★ <span id="totalStars">0</span></div>
@@ -274,15 +299,33 @@
     </div>
   </header>
 
-  <!-- ================= HOME / TRAIL MAP ================= -->
-  <section class="screen active" id="screen-home">
+  <!-- ================= UNIT SELECT ================= -->
+  <section class="screen active" id="screen-units">
     <div class="intro-card">
       <h2 class="zh">歡迎回來，特務！</h2>
-      <p>完成 5 項任務，蒐集徽章與星星，成為「Be動詞 + 助動詞」全能特工。點一個任務圖示就能開始出發。</p>
+      <p>白老師美語教材已經改編成任務地圖，挑一個單元出發，蒐集星星升級成王牌特工！</p>
+    </div>
+    <div class="unit-grid" id="unitGrid"></div>
+  </section>
+
+  <!-- ================= HOME / TRAIL MAP ================= -->
+  <section class="screen" id="screen-home">
+    <div class="quiz-top">
+      <button class="back-btn" id="btnUnits" aria-label="回單元選擇">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12l7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="quiz-heading">
+        <div class="lvl-tag" id="unitLvlTag">UNIT</div>
+        <h2 class="zh" id="unitTrailTitle">任務地圖</h2>
+      </div>
+    </div>
+    <div class="intro-card">
+      <h2 class="zh" id="trailIntroTitle">歡迎回來，特務！</h2>
+      <p id="trailIntroText">完成所有任務，蒐集徽章與星星，成為全能特工。點一個任務圖示就能開始出發。</p>
     </div>
     <div class="trail-wrap">
       <svg class="trail-svg" viewBox="0 0 340 620" id="trailSvg" role="list" aria-label="任務地圖">
-        <path class="trail-path" d="M 60 55 C 220 90, 260 150, 170 190 S 40 270, 60 320 S 260 380, 260 440 S 90 500, 90 560" />
+        <path class="trail-path" id="trailPath" d="" />
       </svg>
     </div>
   </section>
@@ -329,7 +372,7 @@
     </div>
   </section>
 
-  <footer class="foot">白老師美語 A03 教材改編 · 文法特工隊練習版</footer>
+  <footer class="foot">白老師美語 A03 / A04 教材改編 · 文法特工隊練習版</footer>
 </div>
 
 <script>
@@ -337,7 +380,17 @@
   "use strict";
 
   /* ---------------- Question bank ---------------- */
-  var LEVELS = [
+  var UNITS = [
+  {
+    id: "a03", tag: "A03", title: "助動詞特工隊", subtitle: "Be動詞 x 助動詞 任務地圖", theme: "theme-teal", icon: "🕵️",
+    intro: "完成 5 項任務，蒐集徽章與星星，成為「Be動詞 + 助動詞」全能特工。點一個任務圖示就能開始出發。",
+    cardDesc: "Be動詞、can、must / should、do / does 全面特訓，外加畢業綜合考驗。",
+    viewBox: "0 0 340 620",
+    pathD: "M 60 55 C 220 90, 260 150, 170 190 S 40 270, 60 320 S 260 380, 260 440 S 90 500, 90 560",
+    nodePos: [
+      { x: 60, y: 55 }, { x: 170, y: 190 }, { x: 60, y: 320 }, { x: 260, y: 440 }, { x: 90, y: 560 }
+    ],
+    levels: [
     {
       id: "be", tag: "BE", title: "特務基本功：Be動詞", color: "teal",
       questions: [
@@ -405,6 +458,100 @@
         { q: "A: Could you please open the window?\nB: ___", choices: ["Sorry, I couldn't.", "Sure, no problem.", "No, you couldn't.", "Yes, I could."], a: 1, ex: "Could you please...? 是禮貌請求，常見回答是 Sure, no problem.（好的，沒問題）。" }
       ]
     }
+    ]
+  },
+  {
+    id: "a04", tag: "A04", title: "名詞特工隊", subtitle: "名詞 x 冠詞 任務地圖", theme: "theme-accent", icon: "📦",
+    intro: "完成 6 項任務，蒐集徽章與星星，成為「名詞 + 冠詞」全能特工。點一個任務圖示就能開始出發。",
+    cardDesc: "可數/不可數名詞、複數規則與不規則變化、量詞、冠詞 a/an/the 全面特訓。",
+    viewBox: "0 0 340 720",
+    pathD: "M 60 55 C 220 80, 260 110, 260 150 S 40 210, 70 260 S 290 320, 260 370 S 30 430, 70 480 S 230 560, 200 610",
+    nodePos: [
+      { x: 60, y: 55 }, { x: 260, y: 150 }, { x: 70, y: 260 }, { x: 260, y: 370 }, { x: 70, y: 480 }, { x: 200, y: 610 }
+    ],
+    levels: [
+    {
+      id: "count", tag: "COUNT", title: "特務物資分類：可數與不可數", color: "teal",
+      questions: [
+        { q: "Which noun is uncountable (不可數)?", choices: ["milk", "apple", "chair", "dog"], a: 0, ex: "milk（牛奶）是液體，屬於不可數的物質名詞。" },
+        { q: "There is much ___ in the bottle.", choices: ["water", "apples", "books", "chairs"], a: 0, ex: "water 是不可數名詞，前面才能用 much 修飾。" },
+        { q: "\"waiter\" 的陰性（女性）寫法是？", choices: ["waitress", "waiters", "waiteress", "lady"], a: 0, ex: "字尾加 ess 變成陰性名詞：waiter → waitress。" },
+        { q: "與 boyfriend（男朋友）相對的陰性名詞是？", choices: ["girlfriend", "girl", "friend", "woman"], a: 0, ex: "boyfriend 的陰性是 girlfriend（女朋友）。" },
+        { q: "He is an actor. She is an ___.", choices: ["actress", "actoress", "actives", "actorress"], a: 0, ex: "actor 的陰性形式是 actress。" },
+        { q: "Which is an abstract (抽象) uncountable noun?", choices: ["music", "cup", "dog", "chair"], a: 0, ex: "music（音樂）是抽象名詞，摸不到也數不出來。" },
+        { q: "Which is a proper noun (專有名詞)?", choices: ["America", "city", "dog", "rice"], a: 0, ex: "America 是特定的國名，字首要大寫，屬於專有名詞。" },
+        { q: "___ is important before you make a big decision.", choices: ["Advice", "An advice", "Advices", "The advices"], a: 0, ex: "advice（建議）是不可數名詞，不能加 a 或 s。" }
+      ]
+    },
+    {
+      id: "plural-regular", tag: "PLURAL", title: "特務複數任務：規則變化", color: "teal",
+      questions: [
+        { q: "one bus → two ___", choices: ["buses", "bus", "busses", "busies"], a: 0, ex: "字尾是 s，加 es：bus → buses。" },
+        { q: "one box → two ___", choices: ["boxes", "boxs", "boxies", "box"], a: 0, ex: "字尾是 x，加 es：box → boxes。" },
+        { q: "one city → two ___", choices: ["cities", "citys", "cites", "cityes"], a: 0, ex: "子音字母 + y，去 y 加 ies：city → cities。" },
+        { q: "one baby → two ___", choices: ["babies", "babys", "babes", "babyes"], a: 0, ex: "子音字母 + y，去 y 加 ies：baby → babies。" },
+        { q: "one leaf → two ___", choices: ["leaves", "leafs", "leafes", "leaveses"], a: 0, ex: "f 結尾去 f 加 ves：leaf → leaves。" },
+        { q: "one wife → two ___", choices: ["wives", "wifes", "wifs", "wiveses"], a: 0, ex: "fe 結尾去 fe 加 ves：wife → wives。" },
+        { q: "one boy → two ___", choices: ["boys", "boies", "boyes", "boyies"], a: 0, ex: "母音字母 + y，直接加 s：boy → boys，跟子音 + y 不同。" },
+        { q: "one potato → two ___", choices: ["potatoes", "potatos", "potatoies", "potatoe"], a: 0, ex: "字尾是 o，加 es：potato → potatoes。" }
+      ]
+    },
+    {
+      id: "plural-irregular", tag: "IRREG", title: "特務變身術：不規則複數", color: "teal",
+      questions: [
+        { q: "one child → two ___", choices: ["children", "childs", "childes", "childrens"], a: 0, ex: "child 的不規則複數是 children。" },
+        { q: "one man → two ___", choices: ["men", "mans", "manes", "mens"], a: 0, ex: "man 的不規則複數是 men。" },
+        { q: "one foot → two ___", choices: ["feet", "foots", "feets", "footes"], a: 0, ex: "foot 的不規則複數是 feet。" },
+        { q: "one tooth → two ___", choices: ["teeth", "tooths", "teeths", "toothes"], a: 0, ex: "tooth 的不規則複數是 teeth。" },
+        { q: "one mouse → two ___", choices: ["mice", "mouses", "mices", "mousies"], a: 0, ex: "mouse 的不規則複數是 mice。" },
+        { q: "one sheep → two ___", choices: ["sheep", "sheeps", "sheepes", "sheepies"], a: 0, ex: "sheep 單複數同形，不用加任何字尾。" },
+        { q: "one Chinese → two ___", choices: ["Chinese", "Chineses", "Chinesies", "Chineseies"], a: 0, ex: "Chinese（中國人）單複數同形。" },
+        { q: "one American → two ___", choices: ["Americans", "American", "Americanes", "Americaies"], a: 0, ex: "American（美國人）是規則變化，直接加 s。" }
+      ]
+    },
+    {
+      id: "quantifiers", tag: "QTY", title: "特務採購清單：不可數名詞量詞", color: "teal",
+      questions: [
+        { q: "Mom bought a ___ of rice.", choices: ["bag", "bottle", "bowl", "box"], a: 0, ex: "米通常裝在袋子裡，用 a bag of rice（一袋米）計量。" },
+        { q: "We need two ___ of milk.", choices: ["cartons", "cans", "bags", "jars"], a: 0, ex: "牛奶常裝在紙盒裡，用 carton 計量：two cartons of milk。" },
+        { q: "Tina used three ___ of bread to make sandwiches.", choices: ["loaves", "loaf", "pieces", "slices"], a: 0, ex: "一條麵包是 a loaf of bread，複數要用不規則變化 loaves。" },
+        { q: "He needs a ___ of toothpaste.", choices: ["tube", "bottle", "bag", "jar"], a: 0, ex: "牙膏是軟管狀，用 a tube of toothpaste 計量。" },
+        { q: "She bought a ___ of bananas.", choices: ["bunch", "bag", "bottle", "box"], a: 0, ex: "一串香蕉要用 a bunch of bananas 計量。" },
+        { q: "You will need two ___ of soy sauce to season the pork.", choices: ["bottles", "bags", "boxes", "tubes"], a: 0, ex: "醬油裝在瓶子裡，用 bottle 計量：two bottles of soy sauce。" },
+        { q: "Please add a ___ of salt to the soup.", choices: ["spoon", "bottle", "bag", "box"], a: 0, ex: "鹽巴少量會用湯匙舀，用 a spoon of salt 計量。" },
+        { q: "Mom bought three ___ of beef at the market.", choices: ["pounds", "bags", "bottles", "tubes"], a: 0, ex: "肉類的重量常用 pound（磅）計量。" }
+      ]
+    },
+    {
+      id: "articles", tag: "A/AN/THE", title: "特務標記術：冠詞 a / an / the", color: "teal",
+      questions: [
+        { q: "I have ___ apple for lunch.", choices: ["an", "a", "the", "（不加冠詞）"], a: 0, ex: "apple 的發音是母音開頭，前面要用 an。" },
+        { q: "She is ___ honest girl.", choices: ["an", "a", "the", "（不加冠詞）"], a: 0, ex: "honest 的 h 不發音，發音以母音開頭，要用 an。" },
+        { q: "He studies at ___ university.", choices: ["a", "an", "the", "（不加冠詞）"], a: 0, ex: "university 雖然是 u 開頭，但發音是子音 /j/，要用 a。" },
+        { q: "___ sun rises in the east every morning.", choices: ["The", "A", "An", "（不加冠詞）"], a: 0, ex: "太陽是世界上獨一無二的東西，前面要用 the。" },
+        { q: "What's ___ capital of England?", choices: ["the", "a", "an", "（不加冠詞）"], a: 0, ex: "「...的首都」是特定的東西，要用 the。" },
+        { q: "I usually go to school by ___.", choices: ["bus", "a bus", "the bus", "an bus"], a: 0, ex: "by + 交通工具中間不加冠詞：by bus、by car。" },
+        { q: "We have breakfast ___ 7 o'clock every day.", choices: ["at", "in the", "on the", "by"], a: 0, ex: "表示確切時間點要用 at。" },
+        { q: "My family goes to church every ___.", choices: ["Sunday", "a Sunday", "the Sunday", "an Sunday"], a: 0, ex: "星期幾前面不加冠詞：every Sunday。" }
+      ]
+    },
+    {
+      id: "final", tag: "FINAL", title: "特務畢業考：名詞總複習", color: "accent",
+      questions: [
+        { q: "Which is uncountable?", choices: ["news", "book", "cat", "car"], a: 0, ex: "news（新聞）是抽象不可數名詞，不可以加 s。" },
+        { q: "one goose → two ___", choices: ["geese", "gooses", "geeses", "goosies"], a: 0, ex: "goose 的不規則複數是 geese。" },
+        { q: "one ox → two ___", choices: ["oxen", "oxes", "ox", "oxens"], a: 0, ex: "ox 的不規則複數是 oxen。" },
+        { q: "one woman → two ___", choices: ["women", "womans", "womens", "womanes"], a: 0, ex: "woman 的不規則複數是 women。" },
+        { q: "one class → two ___", choices: ["classes", "class", "classies", "classes's"], a: 0, ex: "字尾是 ss，加 es：class → classes。" },
+        { q: "one thief → two ___", choices: ["thieves", "thiefs", "thiefes", "thieveses"], a: 0, ex: "f 結尾去 f 加 ves：thief → thieves。" },
+        { q: "We need a ___ of coffee in the morning.", choices: ["cup", "bag", "bottle", "tube"], a: 0, ex: "咖啡用杯子裝，計量用 a cup of coffee。" },
+        { q: "___ Atlantic Ocean is very deep.", choices: ["The", "A", "An", "（不加冠詞）"], a: 0, ex: "海洋名稱前面要加 the：the Atlantic Ocean。" },
+        { q: "She is a good waitress. He is a good ___.", choices: ["waiter", "waitress", "waiteress", "waiters"], a: 0, ex: "waitress 的陽性形式是 waiter。" },
+        { q: "There is something wrong with my ___.", choices: ["car", "cars", "a car", "an car"], a: 0, ex: "my 已經限定了範圍，後面直接接單數名詞 car 即可。" }
+      ]
+    }
+    ]
+  }
   ];
 
   var ENCOURAGE_GOOD = ["答對了！你的文法雷達超準確！", "沒錯！特務直覺一流！", "完全正確，情報解密成功！", "漂亮！繼續保持！"];
@@ -432,16 +579,27 @@
     return 0;
   }
 
+  function progKey(unitId, levelId) { return unitId + ":" + levelId; }
+
+  function unitStars(unit) {
+    var t = 0;
+    unit.levels.forEach(function (lv) {
+      var key = progKey(unit.id, lv.id);
+      t += (progress[key] && progress[key].stars) || 0;
+    });
+    return t;
+  }
+
   function totalStars() {
     var t = 0;
-    LEVELS.forEach(function (lv) { t += (progress[lv.id] && progress[lv.id].stars) || 0; });
+    UNITS.forEach(function (unit) { t += unitStars(unit); });
     return t;
   }
   var RANKS = [
     { min: 0, label: "見習特務" },
-    { min: 4, label: "資深特務" },
-    { min: 9, label: "王牌特務" },
-    { min: 15, label: "傳奇特務" }
+    { min: 6, label: "資深特務" },
+    { min: 14, label: "王牌特務" },
+    { min: 24, label: "傳奇特務" }
   ];
   function rankLabel(t) {
     var r = RANKS[0];
@@ -457,6 +615,7 @@
 
   /* ---------------- Elements ---------------- */
   var screens = {
+    units: document.getElementById("screen-units"),
     home: document.getElementById("screen-home"),
     quiz: document.getElementById("screen-quiz"),
     result: document.getElementById("screen-result")
@@ -472,18 +631,59 @@
     document.getElementById("rankLabel").textContent = rankLabel(t);
   }
 
+  /* ---------------- Unit select rendering ---------------- */
+  var curUnitIndex = 0;
+
+  function renderUnits() {
+    document.getElementById("headerTitle").textContent = "文法特工隊";
+    document.getElementById("headerSubtitle").textContent = "選擇任務單元，展開你的特訓！";
+    var wrap = document.getElementById("unitGrid");
+    wrap.innerHTML = "";
+    UNITS.forEach(function (unit, i) {
+      var st = unitStars(unit);
+      var max = unit.levels.length * 3;
+      var btn = document.createElement("button");
+      btn.className = "unit-card " + unit.theme;
+      btn.innerHTML = '' +
+        '<div class="unit-tag">' + unit.tag + '</div>' +
+        '<div class="unit-icon">' + unit.icon + '</div>' +
+        '<h3 class="zh">' + unit.title + '</h3>' +
+        '<p>' + unit.cardDesc + '</p>' +
+        '<div class="unit-stars">★ ' + st + ' / ' + max + '</div>';
+      btn.addEventListener("click", function () { openUnit(i); });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function openUnit(i) {
+    curUnitIndex = i;
+    var unit = UNITS[i];
+    document.getElementById("headerTitle").textContent = unit.title;
+    document.getElementById("headerSubtitle").textContent = unit.subtitle;
+    document.getElementById("unitLvlTag").textContent = unit.tag;
+    document.getElementById("unitTrailTitle").textContent = unit.subtitle;
+    document.getElementById("trailIntroTitle").textContent = "歡迎回來，特務！";
+    document.getElementById("trailIntroText").textContent = unit.intro;
+    var svg = document.getElementById("trailSvg");
+    svg.setAttribute("viewBox", unit.viewBox);
+    document.getElementById("trailPath").setAttribute("d", unit.pathD);
+    showScreen("home");
+    renderTrail();
+  }
+
+  document.getElementById("btnUnits").addEventListener("click", function () { showScreen("units"); renderUnits(); });
+
   /* ---------------- Trail map rendering ---------------- */
-  var NODE_POS = [
-    { x: 60, y: 55 }, { x: 170, y: 190 }, { x: 60, y: 320 }, { x: 260, y: 440 }, { x: 90, y: 560 }
-  ];
   function renderTrail() {
+    var unit = UNITS[curUnitIndex];
     var svg = document.getElementById("trailSvg");
     // remove previously rendered nodes (keep the path, which is first child)
     Array.prototype.slice.call(svg.querySelectorAll(".node-group")).forEach(function (n) { n.remove(); });
 
-    LEVELS.forEach(function (lv, i) {
-      var pos = NODE_POS[i];
-      var st = (progress[lv.id] && progress[lv.id].stars) || 0;
+    unit.levels.forEach(function (lv, i) {
+      var pos = unit.nodePos[i];
+      var key = progKey(unit.id, lv.id);
+      var st = (progress[key] && progress[key].stars) || 0;
       var isFinal = lv.id === "final";
       var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
       g.setAttribute("class", "node-group node-btn" + (isFinal ? " node-final" : ""));
@@ -518,10 +718,11 @@
   function openLevel(i) {
     curLevelIndex = i;
     curQ = 0; curScore = 0;
-    answers = new Array(LEVELS[i].questions.length).fill(null);
-    document.getElementById("qLevelTag").textContent = LEVELS[i].tag + " · TASK " + (i + 1);
-    document.getElementById("qLevelTitle").textContent = LEVELS[i].title;
-    document.getElementById("qTotal").textContent = LEVELS[i].questions.length;
+    var lv = UNITS[curUnitIndex].levels[i];
+    answers = new Array(lv.questions.length).fill(null);
+    document.getElementById("qLevelTag").textContent = lv.tag + " · TASK " + (i + 1);
+    document.getElementById("qLevelTitle").textContent = lv.title;
+    document.getElementById("qTotal").textContent = lv.questions.length;
     renderDots();
     showScreen("quiz");
     renderQuestion();
@@ -530,7 +731,7 @@
   function renderDots() {
     var wrap = document.getElementById("progressDots");
     wrap.innerHTML = "";
-    LEVELS[curLevelIndex].questions.forEach(function (_, idx) {
+    UNITS[curUnitIndex].levels[curLevelIndex].questions.forEach(function (_, idx) {
       var d = document.createElement("div");
       d.className = "pdot";
       wrap.appendChild(d);
@@ -547,7 +748,7 @@
   }
 
   function renderQuestion() {
-    var lv = LEVELS[curLevelIndex];
+    var lv = UNITS[curUnitIndex].levels[curLevelIndex];
     var qd = lv.questions[curQ];
     document.getElementById("qEyebrow").textContent = "第 " + (curQ + 1) + " 題 / 共 " + lv.questions.length + " 題";
     document.getElementById("qText").textContent = qd.q;
@@ -572,7 +773,7 @@
 
   function selectAnswer(idx) {
     if (answers[curQ] !== null) return;
-    var lv = LEVELS[curLevelIndex];
+    var lv = UNITS[curUnitIndex].levels[curLevelIndex];
     var qd = lv.questions[curQ];
     var correct = idx === qd.a;
     answers[curQ] = correct;
@@ -599,7 +800,7 @@
   }
 
   document.getElementById("btnNext").addEventListener("click", function () {
-    var lv = LEVELS[curLevelIndex];
+    var lv = UNITS[curUnitIndex].levels[curLevelIndex];
     if (curQ < lv.questions.length - 1) {
       curQ++;
       renderQuestion();
@@ -613,13 +814,14 @@
   document.getElementById("btnRetry").addEventListener("click", function () { openLevel(curLevelIndex); });
 
   function finishLevel() {
-    var lv = LEVELS[curLevelIndex];
+    var lv = UNITS[curUnitIndex].levels[curLevelIndex];
+    var key = progKey(UNITS[curUnitIndex].id, lv.id);
     var pct = curScore / lv.questions.length;
     var st = starsFor(pct);
-    var prev = progress[lv.id] || { stars: 0, best: 0 };
+    var prev = progress[key] || { stars: 0, best: 0 };
     var bestScore = Math.max(prev.best || 0, curScore);
     var bestStars = Math.max(prev.stars || 0, st);
-    progress[lv.id] = { stars: bestStars, best: bestScore };
+    progress[key] = { stars: bestStars, best: bestScore };
     saveProgress(progress);
     refreshHeader();
 
@@ -703,6 +905,6 @@
 
   /* ---------------- Init ---------------- */
   refreshHeader();
-  renderTrail();
+  renderUnits();
 })();
 </script>
