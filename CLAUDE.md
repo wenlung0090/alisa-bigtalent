@@ -7,8 +7,8 @@
  2. 希望能用線上的方式, 可供3C 使用
  
 ## 資料位置
- 1. ./Photos-1-001
- 
+ 1. D:\claude\Alisa_BigTalent\A04_1(己完成)
+ 2. D:\claude\Alisa_BigTalent\A04_2
 
 ##佈署
 GitHub Pages
