@@ -372,7 +372,7 @@
     </div>
   </section>
 
-  <footer class="foot">白老師美語 A03 / A04 教材改編 · 文法特工隊練習版</footer>
+  <footer class="foot">白老師美語 A03 / A04 / A05 教材改編 · 文法特工隊練習版</footer>
 </div>
 
 <script>
@@ -640,6 +640,190 @@
         { q: "Amy: I need to go to the supermarket. Do you need ___?", choices: ["someone", "anything", "one", "everything"], a: 1, ex: "疑問句中常用 anything 表示「任何東西」。" },
         { q: "Mom: There's still ___ chocolate at home.", choices: ["a kilogram of", "a box of", "any", "many"], a: 1, ex: "chocolate 不可數，可用量詞 a box of 表示「一盒巧克力」。" },
         { q: "Two kilos of beef ___ on the table.", choices: ["are", "is", "there are", "there is"], a: 1, ex: "「兩公斤的牛肉」視為一個重量整體，當作不可數看待，動詞用 is。" }
+      ]
+    }
+    ]
+  },
+  {
+    id: "a05", tag: "A05", title: "現在簡單式特工隊", subtitle: "現在簡單式 動詞變化地圖", theme: "theme-accent", icon: "⏰",
+    intro: "完成 6 項任務，蒐集徽章與星星，成為「現在簡單式」全能特工。點一個任務圖示就能開始出發。",
+    cardDesc: "have/has、一般動詞三單變化、否定疑問句與使用情境全面特訓。",
+    viewBox: "0 0 340 720",
+    pathD: "M 60 55 C 220 80, 260 110, 260 150 S 40 210, 70 260 S 290 320, 260 370 S 30 430, 70 480 S 230 560, 200 610",
+    nodePos: [
+      { x: 60, y: 55 }, { x: 260, y: 150 }, { x: 70, y: 260 }, { x: 260, y: 370 }, { x: 70, y: 480 }, { x: 200, y: 610 }
+    ],
+    levels: [
+    {
+      id: "have-general", tag: "HAVE", title: "特務裝備檢查：have/has 與一般動詞", color: "teal",
+      questions: [
+        { q: "My uncle ___ a red car.", choices: ["have", "has", "having", "is have"], a: 1, ex: "主詞 my uncle 是第三人稱單數，have 要變成 has。" },
+        { q: "I ___ two dogs and a cat at home.", choices: ["has", "have", "having", "am have"], a: 1, ex: "主詞 I 用原形 have，不用加 s。" },
+        { q: "___ you have a pencil case?\n— Yes, I do.", choices: ["Do", "Does", "Are", "Have"], a: 0, ex: "主詞 you，疑問句用 Do 開頭，動詞用原形 have。" },
+        { q: "Amy ___ a big backpack, but she doesn't have a small one.", choices: ["have", "has", "having", "haves"], a: 1, ex: "主詞 Amy 是第三人稱單數，have 要變成 has。" },
+        { q: "My parents ___ time to cook today, so we order pizza.", choices: ["doesn't have", "don't have", "not have", "aren't have"], a: 1, ex: "主詞 my parents 是複數，否定句用 don't have。" },
+        { q: "Jack ___ his room every weekend.", choices: ["clean", "cleans", "cleaning", "is clean"], a: 1, ex: "主詞 Jack 是第三人稱單數，動詞要加 s：cleans。" },
+        { q: "We ___ breakfast together every Sunday morning.", choices: ["eats", "eat", "eating", "is eat"], a: 1, ex: "主詞 We 是複數，動詞維持原形 eat。" },
+        { q: "___ your sister play the piano every day?\n— No, she doesn't.", choices: ["Do", "Does", "Is", "Are"], a: 1, ex: "主詞 your sister 是第三人稱單數，疑問句用 Does 開頭。" }
+      ]
+    },
+    {
+      id: "spelling", tag: "SPELL", title: "特務動詞變身：三單詞尾拼寫規則", color: "teal",
+      questions: [
+        { q: "She ___ (watch) cartoons every Saturday morning.", choices: ["watchs", "watches", "watchies", "watching"], a: 1, ex: "watch 字尾是 ch，第三人稱單數要加 es：watches。" },
+        { q: "My dad ___ to work by MRT every day.", choices: ["goes", "gos", "goies", "going"], a: 0, ex: "go 字尾是 o，第三人稱單數要加 es：goes。" },
+        { q: "Ken ___ English every night.", choices: ["studys", "studies", "studyes", "studying"], a: 1, ex: "study 字尾是子音 + y，去 y 加 ies：studies。" },
+        { q: "The mechanic ___ cars every day.", choices: ["fixs", "fixes", "fixies", "fixing"], a: 1, ex: "fix 字尾是 x，第三人稱單數要加 es：fixes。" },
+        { q: "Tina ___ basketball with her brother every afternoon.", choices: ["plaies", "plays", "playes", "playing"], a: 1, ex: "play 字尾是母音 + y，直接加 s：plays。" },
+        { q: "The waiter ___ heavy trays every day.", choices: ["carrys", "carries", "carryes", "carrying"], a: 1, ex: "carry 字尾是子音 + y，去 y 加 ies：carries。" },
+        { q: "My brother ___ the dishes after dinner.", choices: ["washs", "washes", "washies", "washing"], a: 1, ex: "wash 字尾是 sh，第三人稱單數要加 es：washes。" },
+        { q: "Mr. Lin ___ the answer to every question.", choices: ["knowes", "knows", "knowies", "knowing"], a: 1, ex: "know 不屬於特殊字尾，直接加 s：knows。" }
+      ]
+    },
+    {
+      id: "neg-q", tag: "NEG/Q", title: "特務審訊技巧：否定句與疑問句", color: "teal",
+      questions: [
+        { q: "I ___ like spicy food.", choices: ["doesn't", "don't", "isn't", "not"], a: 1, ex: "主詞 I 的否定句用 don't。" },
+        { q: "She ___ eat meat. She is a vegetarian.", choices: ["don't", "doesn't", "isn't", "not"], a: 1, ex: "主詞 she 是第三人稱單數，否定句用 doesn't。" },
+        { q: "___ your brother like basketball?\n— Yes, he does.", choices: ["Do", "Does", "Is", "Are"], a: 1, ex: "主詞 your brother 是第三人稱單數，疑問句用 Does。" },
+        { q: "___ they live near the school?\n— No, they don't.", choices: ["Do", "Does", "Is", "Are"], a: 0, ex: "主詞 they 是複數，疑問句用 Do。" },
+        { q: "Mom ___ drink coffee at night, or she can't sleep.", choices: ["don't", "doesn't", "isn't", "not"], a: 1, ex: "主詞 Mom 是第三人稱單數，否定句用 doesn't。" },
+        { q: "What time ___ the movie start?", choices: ["do", "does", "is", "are"], a: 1, ex: "主詞 the movie 是第三人稱單數，疑問句用 does。" },
+        { q: "We ___ have class on Sundays.", choices: ["doesn't", "don't", "isn't", "not"], a: 1, ex: "主詞 We 是複數，否定句用 don't。" },
+        { q: "___ Grandpa wear glasses?\n— Yes, he does.", choices: ["Do", "Does", "Is", "Has"], a: 1, ex: "主詞 Grandpa 是第三人稱單數，疑問句用 Does。" }
+      ]
+    },
+    {
+      id: "usage", tag: "USAGE", title: "特務任務判讀：現在簡單式使用情境", color: "teal",
+      questions: [
+        { q: "Which sentence describes a habit (習慣)?", choices: ["He brushes his teeth twice a day.", "He is brushing his teeth now.", "He brushed his teeth yesterday.", "He will brush his teeth."], a: 0, ex: "現在簡單式可以用來描述反覆發生的習慣動作。" },
+        { q: "Which sentence states a universal truth (真理)?", choices: ["Water boils at 100°C.", "Water is boiling now.", "Water boiled yesterday.", "Water will boil soon."], a: 0, ex: "現在簡單式可以用來描述永恆不變的事實或真理。" },
+        { q: "Ice ___ at zero degrees Celsius.", choices: ["melt", "melts", "is melting", "melted"], a: 1, ex: "這是自然界的真理，用現在簡單式，主詞 Ice 是第三人稱單數要加 s。" },
+        { q: "My grandmother ___ up at five every morning.", choices: ["get", "gets", "is getting", "got"], a: 1, ex: "描述每天的生活習慣，用現在簡單式，主詞第三人稱單數要加 s。" },
+        { q: "Which sentence describes a state/fact (事實/狀態)?", choices: ["She is a nurse.", "She is running.", "She was a nurse.", "She will be a nurse."], a: 0, ex: "現在簡單式可以用來描述目前的身分或狀態。" },
+        { q: "The library ___ at 9 p.m. on weekdays.", choices: ["close", "closes", "is closing", "closed"], a: 1, ex: "描述固定的規律事實，用現在簡單式，主詞第三人稱單數要加 s。" },
+        { q: "Birds ___ south in winter.", choices: ["fly", "flies", "is flying", "flew"], a: 0, ex: "這是自然界的普遍現象，主詞 Birds 是複數，動詞用原形 fly。" },
+        { q: "The Earth ___ around the Sun.", choices: ["go", "goes", "is going", "went"], a: 1, ex: "這是科學事實/真理，主詞 The Earth 是第三人稱單數，動詞要加 es。" }
+      ]
+    },
+    {
+      id: "mix-practice", tag: "MIX", title: "特務綜合演練：翻譯與問答", color: "teal",
+      questions: [
+        { q: "A: Do you like this cake or that cake?\nB: ___", choices: ["I like this cake.", "Yes, I do.", "I am a cake.", "I don't cake."], a: 0, ex: "這是選擇問句（or），要具體回答喜歡哪一個，不能只用 Yes/No。" },
+        { q: "A: Does their son have a computer?\nB: ___", choices: ["Yes, he does.", "Yes, he has.", "Yes, he is.", "Yes, they do."], a: 0, ex: "主詞 their son 是第三人稱單數，簡答要用 Yes, he does。" },
+        { q: "翻譯：她每天早上都會刷牙。→ She ___ her teeth every morning.", choices: ["brush", "brushes", "brushing", "brushed"], a: 1, ex: "主詞 she 是第三人稱單數，brush 字尾是 sh，要加 es：brushes。" },
+        { q: "翻譯：我和弟弟每個星期天都會去公園。→ My brother and I ___ to the park every Sunday.", choices: ["goes", "go", "going", "went"], a: 1, ex: "主詞是複數（My brother and I），動詞用原形 go。" },
+        { q: "A: What does your father do every evening?\nB: ___", choices: ["He reads the newspaper.", "He is reading the newspaper.", "He read the newspaper.", "He will read the newspaper."], a: 0, ex: "描述每天的習慣，要用現在簡單式回答。" },
+        { q: "翻譯：那家商店星期一不營業。→ That store ___ open on Mondays.", choices: ["doesn't", "don't", "isn't", "not"], a: 0, ex: "主詞 That store 是第三人稱單數，否定句用 doesn't。" },
+        { q: "A: Do you and your sister do the dishes every night?\nB: ___", choices: ["Yes, we do.", "Yes, I do.", "Yes, we are.", "Yes, she does."], a: 0, ex: "問句主詞是 you and your sister，回答要用 we do。" },
+        { q: "翻譯：Emma 每天洗頭髮，但妹妹沒有。→ Emma washes her hair every day, but her sister ___.", choices: ["doesn't", "don't", "isn't", "not"], a: 0, ex: "主詞 her sister 是第三人稱單數，簡答用 doesn't。" }
+      ]
+    },
+    {
+      id: "final", tag: "FINAL", title: "特務畢業考：現在簡單式總複習", color: "accent",
+      questions: [
+        { q: "Fish ___ in water.", choices: ["live", "lives", "living", "lived"], a: 0, ex: "複數主詞 Fish，動詞用原形 live，這是普遍事實。" },
+        { q: "My sister ___ her bike to school every day.", choices: ["ride", "rides", "riding", "rode"], a: 1, ex: "主詞 my sister 是第三人稱單數，動詞加 s：rides。" },
+        { q: "___ the store sell milk?\n— Yes, it does.", choices: ["Do", "Does", "Is", "Has"], a: 1, ex: "主詞 the store 是第三人稱單數，疑問句用 Does。" },
+        { q: "My cousins ___ like durian.", choices: ["doesn't", "don't", "isn't", "not"], a: 1, ex: "主詞 my cousins 是複數，否定句用 don't。" },
+        { q: "He ___ (finish) his homework before dinner every day.", choices: ["finish", "finishes", "finishing", "finished"], a: 1, ex: "finish 字尾是 sh，第三人稱單數要加 es：finishes。" },
+        { q: "___ your parents drive to work?\n— No, they take the bus.", choices: ["Do", "Does", "Is", "Are"], a: 0, ex: "主詞 your parents 是複數，疑問句用 Do。" },
+        { q: "The moon ___ around the Earth.", choices: ["move", "moves", "is moving", "moved"], a: 1, ex: "這是天文事實，主詞 the moon 是第三人稱單數，動詞加 s。" },
+        { q: "A: Does Tom play basketball on Fridays?\nB: ___", choices: ["Yes, he does.", "Yes, he plays.", "Yes, he is.", "Yes, he play."], a: 0, ex: "簡答句用 does 回答，不重複動詞 play。" },
+        { q: "My grandma ___ (worry) about me every time I travel.", choices: ["worry", "worries", "worrying", "worried"], a: 1, ex: "worry 字尾是子音 + y，去 y 加 ies：worries。" },
+        { q: "翻譯：他們通常星期六早上打掃房子。→ They ___ (clean) the house on Saturday mornings.", choices: ["clean", "cleans", "cleaning", "cleaned"], a: 0, ex: "主詞 They 是複數，動詞用原形 clean。" }
+      ]
+    }
+    ]
+  },
+  {
+    id: "a05b", tag: "A05+", title: "頻率副詞特工隊", subtitle: "頻率副詞 x 現在簡單式 進階地圖", theme: "theme-teal", icon: "🔁",
+    intro: "完成 6 項進階任務，蒐集徽章與星星，成為「頻率副詞」超級特工。點一個任務圖示就能開始出發。",
+    cardDesc: "always~never 頻率副詞、位置口訣、seldom/rarely/never 倒裝與 ever/every 特殊用法全面特訓。",
+    viewBox: "0 0 340 720",
+    pathD: "M 60 55 C 220 80, 260 110, 260 150 S 40 210, 70 260 S 290 320, 260 370 S 30 430, 70 480 S 230 560, 200 610",
+    nodePos: [
+      { x: 60, y: 55 }, { x: 260, y: 150 }, { x: 70, y: 260 }, { x: 260, y: 370 }, { x: 70, y: 480 }, { x: 200, y: 610 }
+    ],
+    levels: [
+    {
+      id: "freq-scale", tag: "SCALE", title: "特務頻率雷達：always ~ never 頻率副詞表", color: "teal",
+      questions: [
+        { q: "___ means \"100%, every time\".", choices: ["Always", "Usually", "Often", "Sometimes"], a: 0, ex: "always 表示「總是、百分之百」。" },
+        { q: "___ means \"0%, not at any time\".", choices: ["Seldom", "Rarely", "Never", "Sometimes"], a: 2, ex: "never 表示「從不」，機率是 0%。" },
+        { q: "Which adverb shows the highest frequency right after \"always\"?", choices: ["Usually", "Sometimes", "Rarely", "Never"], a: 0, ex: "頻率順序：always > usually > often > sometimes > seldom > rarely > never，usually 僅次於 always。" },
+        { q: "Which word means \"not often, almost never\" (about 15%)?", choices: ["Often", "Sometimes", "Seldom", "Always"], a: 2, ex: "seldom 表示「很少」，頻率大約只有 15%。" },
+        { q: "I ___ eat breakfast — every single day without fail.", choices: ["never", "seldom", "always", "rarely"], a: 2, ex: "「每天都不會忘記」表示百分之百的頻率，用 always。" },
+        { q: "He ___ goes to the gym — maybe once a year.", choices: ["always", "usually", "rarely", "often"], a: 2, ex: "「一年大概只去一次」表示頻率極低，用 rarely。" },
+        { q: "We ___ watch TV together — almost every night.", choices: ["usually", "rarely", "seldom", "never"], a: 0, ex: "「幾乎每天晚上」表示頻率很高，用 usually。" },
+        { q: "She ___ visits her grandma — about twice a week, not every day.", choices: ["always", "often", "never", "seldom"], a: 1, ex: "「一週兩次，但不是每天」表示頻率中等偏高，用 often。" }
+      ]
+    },
+    {
+      id: "position", tag: "POSITION", title: "特務站位口令：頻率副詞的位置", color: "teal",
+      questions: [
+        { q: "I am ___ late for school.", choices: ["usually", "usually am", "am usually", "do usually"], a: 0, ex: "be 動詞後面直接加頻率副詞：am usually late。" },
+        { q: "She ___ goes to work by bus.", choices: ["always", "is always", "does always", "always is"], a: 0, ex: "一般動詞前面直接加頻率副詞：always goes。" },
+        { q: "Do you ___ have cereal for breakfast?", choices: ["usually", "are usually", "do usually", "usually do"], a: 0, ex: "一般動詞前面加頻率副詞：Do you usually have...？" },
+        { q: "A: Does he clean his room?\nB: Yes, he ___.", choices: ["usually does", "does usually", "is usually", "usually is"], a: 0, ex: "簡答句中，頻率副詞夾在主詞和 does 中間：he usually does。" },
+        { q: "They are ___ tired after practice.", choices: ["often", "are often", "does often", "often are"], a: 0, ex: "be 動詞後面加頻率副詞：are often tired。" },
+        { q: "My brother ___ finishes his homework before dinner.", choices: ["always", "is always", "does always", "always is"], a: 0, ex: "一般動詞前面加頻率副詞：always finishes。" },
+        { q: "A: Do they usually walk to school?\nB: Yes, they ___.", choices: ["usually do", "do usually", "are usually", "usually are"], a: 0, ex: "簡答句中頻率副詞夾在主詞與 do 之間：they usually do。" },
+        { q: "We ___ eat out on weekends.", choices: ["sometimes", "are sometimes", "do sometimes", "sometimes do"], a: 0, ex: "一般動詞前面直接加頻率副詞：sometimes eat。" }
+      ]
+    },
+    {
+      id: "special-usage", tag: "SPECIAL", title: "特務特殊指令：sometimes / seldom 特殊用法", color: "teal",
+      questions: [
+        { q: "Which sentence is correct?", choices: ["Sometimes we go hiking.", "We sometimes go hiking.", "We go hiking sometimes.", "All of the above are correct."], a: 3, ex: "sometimes 可以放在句首、句中、句尾，三種位置都正確。" },
+        { q: "Which is the correct placement of \"very often\"?", choices: ["I very often play tennis.", "I play very often tennis.", "I play tennis very often.", "Very I often play tennis."], a: 2, ex: "very often 只能放在句尾，不能放句中：I play tennis very often。" },
+        { q: "Seldom ___ she late for class.", choices: ["is", "does", "was", "be"], a: 0, ex: "seldom 放句首時句子要倒裝，be 動詞提到主詞前面：Seldom is she late。" },
+        { q: "Never ___ he eat beef.", choices: ["does", "do", "is", "did"], a: 0, ex: "never 放句首時要倒裝，一般動詞句子加 does 提到主詞前面：Never does he eat beef。" },
+        { q: "Rarely ___ they complain about their jobs.", choices: ["do", "does", "is", "did"], a: 0, ex: "rarely 放句首時倒裝，主詞 they 是複數，用 do：Rarely do they complain。" },
+        { q: "Which sentence correctly uses \"seldom\" at the front?", choices: ["Seldom he is late.", "Seldom is he late.", "He seldom is late.", "Is seldom he late."], a: 1, ex: "seldom 放句首要倒裝，be 動詞提到主詞前面：Seldom is he late。" },
+        { q: "___ Jane goes shopping with her mother without any special word order change.", choices: ["Sometimes", "Seldom", "Rarely", "Never"], a: 0, ex: "sometimes 可以自由放在句首，不需要倒裝；seldom/rarely/never 放句首才需要倒裝。" },
+        { q: "They go to see their grandparents ___.", choices: ["often", "seldom does", "never is", "rarely was"], a: 0, ex: "often 可以直接放在句尾，修飾整句話。" }
+      ]
+    },
+    {
+      id: "ever-every", tag: "EVER+", title: "特務經驗回報：ever / every 特殊用法", color: "teal",
+      questions: [
+        { q: "___ you ever been to Japan?", choices: ["Have", "Do", "Are", "Did"], a: 0, ex: "ever 常與現在完成式連用，句型是 Have/Has + 主詞 + ever + p.p.。" },
+        { q: "I have ___ seen such a beautiful sunset before.", choices: ["ever", "never", "always", "often"], a: 1, ex: "never 是 ever 的否定型，表示「從未」，常與現在完成式連用。" },
+        { q: "A: ___ you ever visited Paris?\nB: No, I haven't.", choices: ["Have", "Has", "Do", "Did"], a: 0, ex: "主詞 you 搭配現在完成式，用 Have。" },
+        { q: "The train arrives ___ ten minutes.", choices: ["every", "ever", "always", "each"], a: 0, ex: "every + 時間，表示「每隔...」：every ten minutes。" },
+        { q: "We have a family reunion ___ two years.", choices: ["every", "ever", "always", "seldom"], a: 0, ex: "every + 時間，表示頻率間隔：every two years。" },
+        { q: "A: Have you ever eaten stinky tofu?\nB: ___", choices: ["Yes, I have.", "Yes, I do.", "Yes, I am.", "Yes, I did."], a: 0, ex: "回答 Have you ever...? 的簡答用 Yes, I have。" },
+        { q: "She checks her email ___ hour.", choices: ["every", "ever", "always", "often"], a: 0, ex: "every + 時間單位，表示「每隔...」：every hour。" },
+        { q: "I have ___ been late for work. I'm always on time.", choices: ["ever", "never", "sometimes", "often"], a: 1, ex: "表示「從未」用 never，常與現在完成式搭配強調零次經驗。" }
+      ]
+    },
+    {
+      id: "rewrite-review", tag: "REVIEW", title: "特務情蒐演練：改寫與句型轉換", color: "teal",
+      questions: [
+        { q: "Rewrite as a question: \"Rick often plays video games.\"", choices: ["Does Rick often play video games?", "Do Rick often plays video games?", "Is Rick often play video games?", "Rick does often play video games?"], a: 0, ex: "一般動詞疑問句：Does + 主詞 + 原形動詞。" },
+        { q: "Rewrite as negative: \"Sue is always late.\"", choices: ["Sue is not always late.", "Sue doesn't always late.", "Sue not is always late.", "Sue isn't always be late."], a: 0, ex: "be 動詞的否定句直接加 not：is not always late。" },
+        { q: "Change the subject to \"The students\": \"Tom studies every night.\"", choices: ["The students study every night.", "The students studies every night.", "The students is study every night.", "The students studying every night."], a: 0, ex: "主詞改為複數 The students，動詞要用原形 study，不加 s。" },
+        { q: "Change the subject to \"My brother\": \"We seldom eat fast food.\"", choices: ["My brother seldom eats fast food.", "My brother seldom eat fast food.", "My brother is seldom eat fast food.", "My brother does seldom eats fast food."], a: 0, ex: "主詞改為第三人稱單數 My brother，動詞 eat 要加 s：eats。" },
+        { q: "Rewrite as negative: \"Tom and Bill usually walk to school.\"", choices: ["Tom and Bill don't usually walk to school.", "Tom and Bill doesn't usually walk to school.", "Tom and Bill usually don't walks to school.", "Tom and Bill not usually walk to school."], a: 0, ex: "複數主詞的一般動詞否定句用 don't。" },
+        { q: "Rewrite as a question: \"Their dog barks at strangers.\"", choices: ["Does their dog bark at strangers?", "Do their dog barks at strangers?", "Is their dog bark at strangers?", "Their dog does bark at strangers?"], a: 0, ex: "主詞 their dog 是第三人稱單數，疑問句用 Does + 原形動詞 bark。" },
+        { q: "Change the subject to \"You\": \"She never forgets her keys.\"", choices: ["You never forget your keys.", "You never forgets your keys.", "You is never forget your keys.", "You don't never forget your keys."], a: 0, ex: "主詞改為 You，動詞 forget 維持原形，不加 s。" },
+        { q: "Rewrite as negative: \"The shop opens at nine every day.\"", choices: ["The shop doesn't open at nine every day.", "The shop don't opens at nine every day.", "The shop not opens at nine every day.", "The shop isn't opens at nine every day."], a: 0, ex: "主詞 the shop 是第三人稱單數，否定句用 doesn't + 原形動詞 open。" }
+      ]
+    },
+    {
+      id: "final", tag: "FINAL", title: "特務畢業考：頻率副詞總複習", color: "accent",
+      questions: [
+        { q: "Almost all the students in my class ___ their homework on time.", choices: ["finish", "finishes", "finishing", "finished"], a: 0, ex: "almost all the students 是複數概念，動詞用原形 finish。" },
+        { q: "A: How often does Ivy go to the dentist?\nB: ___", choices: ["She never goes.", "She is never.", "She doesn't never go.", "She goes never."], a: 0, ex: "回答頻率問句要用「主詞 + 頻率副詞 + 動詞」的正確語序：She never goes。" },
+        { q: "Which sentence is grammatically correct?", choices: ["He seldom is late.", "Seldom he is late.", "Seldom is he late.", "He is seldom being late."], a: 2, ex: "seldom 放句首要倒裝，be 動詞提到主詞前面：Seldom is he late。" },
+        { q: "The Chens ___ eat out; they almost always cook at home.", choices: ["rarely", "usually", "often", "always"], a: 0, ex: "「幾乎總是在家煮飯」代表外食的頻率很低，用 rarely。" },
+        { q: "___ does the bus come?\n— Every ten minutes.", choices: ["How often", "How many", "How much", "How long"], a: 0, ex: "問頻率要用 How often，回答用 every + 時間。" },
+        { q: "I have ___ tried durian before, but my sister has ___ eaten it.", choices: ["never; often", "ever; never", "never; ever", "often; never"], a: 0, ex: "第一格表示「從未」用 never，第二格表示「常常」用 often，都與現在完成式搭配。" },
+        { q: "The museum is ___ open on national holidays; you should call ahead to check.", choices: ["always", "sometimes", "never", "seldom"], a: 1, ex: "「建議先打電話確認」暗示不確定、並非每次都如此，選 sometimes 最合理。" },
+        { q: "A: Does your school ever cancel classes because of typhoons?\nB: ___", choices: ["Yes, it sometimes does.", "Yes, it sometimes is.", "Yes, sometimes it.", "Yes, it does sometimes never."], a: 0, ex: "簡答句可加頻率副詞，副詞夾在主詞和 does 之間：it sometimes does。" },
+        { q: "Choose the grammatically correct sentence.", choices: ["She often is helpful.", "She is often helpful.", "She helpful is often.", "She is helpful often only."], a: 1, ex: "be 動詞後面才加頻率副詞：is often helpful。" },
+        { q: "My uncle rarely drinks soda; he ___ prefers water.", choices: ["usually", "rarely", "seldom", "never"], a: 0, ex: "前句「很少喝汽水」，後句用高頻率的 usually 對比「他通常偏好喝水」。" }
       ]
     }
     ]
