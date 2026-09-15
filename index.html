@@ -372,7 +372,7 @@
     </div>
   </section>
 
-  <footer class="foot">白老師美語 A03 / A04 / A05 教材改編 · 文法特工隊練習版</footer>
+  <footer class="foot">白老師美語 A03 / A04 / A05 / A06 教材改編 · 文法特工隊練習版</footer>
 </div>
 
 <script>
@@ -824,6 +824,98 @@
         { q: "A: Does your school ever cancel classes because of typhoons?\nB: ___", choices: ["Yes, it sometimes does.", "Yes, it sometimes is.", "Yes, sometimes it.", "Yes, it does sometimes never."], a: 0, ex: "簡答句可加頻率副詞，副詞夾在主詞和 does 之間：it sometimes does。" },
         { q: "Choose the grammatically correct sentence.", choices: ["She often is helpful.", "She is often helpful.", "She helpful is often.", "She is helpful often only."], a: 1, ex: "be 動詞後面才加頻率副詞：is often helpful。" },
         { q: "My uncle rarely drinks soda; he ___ prefers water.", choices: ["usually", "rarely", "seldom", "never"], a: 0, ex: "前句「很少喝汽水」，後句用高頻率的 usually 對比「他通常偏好喝水」。" }
+      ]
+    }
+    ]
+  },
+  {
+    id: "a06", tag: "A06", title: "定位特工隊", subtitle: "There is/are 任務地圖", theme: "theme-accent", icon: "📍",
+    intro: "完成 6 項任務，蒐集徽章與星星，成為「There is/are」全能特工。點一個任務圖示就能開始出發。",
+    cardDesc: "There is/are 肯定句、否定句、疑問句、How many/How much 提問，以及 there/they 用法差異全面特訓。",
+    viewBox: "0 0 340 720",
+    pathD: "M 60 55 C 220 80, 260 110, 260 150 S 40 210, 70 260 S 290 320, 260 370 S 30 430, 70 480 S 230 560, 200 610",
+    nodePos: [
+      { x: 60, y: 55 }, { x: 260, y: 150 }, { x: 70, y: 260 }, { x: 260, y: 370 }, { x: 70, y: 480 }, { x: 200, y: 610 }
+    ],
+    levels: [
+    {
+      id: "there-basic", tag: "BASIC", title: "特務基地建置：There is/are 肯定句", color: "teal",
+      questions: [
+        { q: "___ a cat under the tree.", choices: ["There is", "There are", "It is", "They are"], a: 0, ex: "cat 是單數可數名詞，用 There is。" },
+        { q: "___ three books on the desk.", choices: ["There is", "There are", "It is", "They are"], a: 1, ex: "three books 是複數名詞，用 There are。" },
+        { q: "There is ___ milk in the bottle.", choices: ["a", "an", "some", "many"], a: 2, ex: "milk 是不可數名詞，前面要用 some。" },
+        { q: "There are ___ students in the classroom.", choices: ["a lot of", "much", "a", "an"], a: 0, ex: "students 是複數可數名詞，可以用 a lot of 修飾。" },
+        { q: "There is ___ apple on the table.", choices: ["a", "an", "some", "any"], a: 1, ex: "apple 字首是母音，前面要用 an。" },
+        { q: "___ some birds in the tree.", choices: ["There is", "There are", "It is", "They is"], a: 1, ex: "birds 是複數名詞，用 There are。" },
+        { q: "There ___ lots of flowers in the garden.", choices: ["is", "are", "has", "do"], a: 1, ex: "flowers 是複數名詞，be動詞要用 are。" },
+        { q: "There is ___ juice in the fridge, but there aren't ___ eggs.", choices: ["some; any", "any; some", "some; many", "many; any"], a: 0, ex: "肯定句的不可數名詞 juice 前面用 some，否定句的複數名詞 eggs 前面用 any。" }
+      ]
+    },
+    {
+      id: "there-neg", tag: "NO/ANY", title: "特務清空令：not any / no 否定句", color: "teal",
+      questions: [
+        { q: "There is not a dog in the park. = There is ___ dog in the park.", choices: ["no", "not", "any", "some"], a: 0, ex: "not a + 單數名詞 可以改寫成 no + 單數名詞。" },
+        { q: "There are not any pencils in the box. = There are ___ pencils in the box.", choices: ["no", "not", "any", "some"], a: 0, ex: "not any + 複數名詞 可以改寫成 no + 複數名詞。" },
+        { q: "There isn't ___ water in the bottle.", choices: ["a", "some", "any", "no"], a: 2, ex: "否定句中，不可數名詞前面要用 any。" },
+        { q: "There is no ___ in the fridge.", choices: ["milk", "milks", "a milk", "an milk"], a: 0, ex: "milk 是不可數名詞，沒有複數形，也不能加冠詞。" },
+        { q: "There aren't ___ students in the classroom today.", choices: ["some", "any", "a", "no"], a: 1, ex: "否定句中，複數名詞前面要用 any；not 和 no 不能同時出現在同一句。" },
+        { q: "There is not ___ chair in this room.", choices: ["a", "some", "any", "no"], a: 0, ex: "not a + 單數名詞，是標準的否定句型。" },
+        { q: "Rewrite: \"There are no cats in the yard.\" = There ___ any cats in the yard.", choices: ["is not", "are not", "is no", "are no"], a: 1, ex: "no + 複數名詞 可以改寫成 not any + 複數名詞，be動詞用 are not。" },
+        { q: "There is ___ orange juice left in the glass.", choices: ["no", "not", "any", "some"], a: 0, ex: "表示「完全沒有剩下」用 no，直接加在名詞前面。" }
+      ]
+    },
+    {
+      id: "there-question", tag: "IS/ARE", title: "特務盤查：Is there / Are there 疑問句", color: "teal",
+      questions: [
+        { q: "___ a park near your house?", choices: ["Is there", "Are there", "Is it", "Do there"], a: 0, ex: "park 是單數名詞，疑問句用 Is there。" },
+        { q: "___ any apples in the basket?", choices: ["Is there", "Are there", "Is it", "Does there"], a: 1, ex: "apples 是複數名詞，疑問句用 Are there。" },
+        { q: "A: Is there a cat under the table?\nB: ___", choices: ["Yes, there is.", "Yes, it is.", "Yes, there's.", "Yes, there are."], a: 0, ex: "肯定簡答不可以縮寫，單數用 Yes, there is。" },
+        { q: "A: Are there any students in the room?\nB: No, ___.", choices: ["there isn't", "there aren't", "they aren't", "it isn't"], a: 1, ex: "複數主詞的否定簡答用 there aren't。" },
+        { q: "___ any milk in the fridge?", choices: ["Is there", "Are there", "Do there", "Does there"], a: 0, ex: "milk 是不可數名詞，視為單數，用 Is there。" },
+        { q: "A: Are there any koalas here?\nB: Yes, ___.", choices: ["there're", "there are", "there's", "there is"], a: 1, ex: "肯定簡答不能縮寫，複數用 there are。" },
+        { q: "___ a turtle behind you?", choices: ["Is there", "Are there", "Is it", "Was there"], a: 0, ex: "turtle 是單數可數名詞，用 Is there。" },
+        { q: "A: Is there a park near the school?\nB: No, ___.", choices: ["there isn't", "there aren't", "it isn't", "they aren't"], a: 0, ex: "單數的否定簡答用 there isn't。" }
+      ]
+    },
+    {
+      id: "how-many-much", tag: "QTY", title: "特務全面盤點：How many / How much 提問", color: "teal",
+      questions: [
+        { q: "___ students are there in your class?", choices: ["How many", "How much", "How", "What"], a: 0, ex: "students 是可數複數名詞，用 How many。" },
+        { q: "___ water is there in the bottle?", choices: ["How many", "How much", "How", "What"], a: 1, ex: "water 是不可數名詞，用 How much。" },
+        { q: "How many apples ___ there on the table?", choices: ["is", "are", "do", "does"], a: 1, ex: "apples 是複數名詞，be動詞用 are。" },
+        { q: "How much money ___ there in your wallet?", choices: ["is", "are", "do", "does"], a: 0, ex: "money 是不可數名詞，視為單數，用 is。" },
+        { q: "A: How many books are there in the bag?\nB: There ___ three.", choices: ["is", "are", "has", "have"], a: 1, ex: "回答的數量是複數，用 There are。" },
+        { q: "There are five ___ of water on the table.", choices: ["bottle", "bottles", "bottled", "bottling"], a: 1, ex: "量詞名詞前面有數字，要用複數 bottles。" },
+        { q: "There are two ___ of rice in the kitchen.", choices: ["bag", "bags", "baging", "bagged"], a: 1, ex: "量詞名詞前面有數字，要用複數 bags。" },
+        { q: "How many ___ are there on the farm?", choices: ["sheep", "sheeps", "a sheep", "sheep's"], a: 0, ex: "sheep 是單複數同形的不規則名詞，不需要加 s。" }
+      ]
+    },
+    {
+      id: "there-they", tag: "THERE/THEY", title: "特務身份辨識：there are 與 they are 的差別", color: "teal",
+      questions: [
+        { q: "There ___ two dogs in the yard. They ___ very cute.", choices: ["are; are", "is; is", "are; is", "is; are"], a: 0, ex: "第一格描述「存在」用 There are；第二格是代名詞指狗，用 They are。" },
+        { q: "Are there any cookies in the jar?\n— Yes, ___ in the jar.", choices: ["there are some cookies", "they are some cookies", "there are they", "they are there"], a: 0, ex: "回答「有什麼」要用 There are 開頭，不能用 They are。" },
+        { q: "___ my keys on the table?", choices: ["Are there", "Are they", "Is there", "Is it"], a: 0, ex: "詢問某物是否「存在」某處，用 Are there。" },
+        { q: "Where are my keys?\n— ___ on the table.", choices: ["There are", "They are", "There is", "It is"], a: 1, ex: "keys 是已知、特定的東西，回答「它們在哪裡」要用代名詞 They are，不能用 There are。" },
+        { q: "___ a book on the desk. ___ is called \"The Little Prince.\"", choices: ["There is; It", "There is; They", "It is; There", "They are; It"], a: 0, ex: "第一格描述「存在」用 There is；第二格指這本特定的書，用代名詞 It。" },
+        { q: "Are there any tigers here?\n___", choices: ["No, they are not.", "No, there are not.", "No, it is not.", "No, there is not."], a: 1, ex: "回答「有沒有」要用 There are not，不能換成 They are not。" },
+        { q: "___ Peter and Tommy friends?\n— Yes, ___.", choices: ["Are there; they are", "Are they; they are", "Is there; there is", "Are there; there are"], a: 1, ex: "這裡在問「他們是不是朋友」，是身分描述而非存在句，問句和答句都要用代名詞 they。" },
+        { q: "___ any tulips in the flower shop?\n— Yes, ___.", choices: ["Are there; there are", "Are they; they are", "Is there; there is", "Are there; they are"], a: 0, ex: "詢問花店裡「有沒有」鬱金香，是存在句，問句和簡答都用 there。" }
+      ]
+    },
+    {
+      id: "final", tag: "FINAL", title: "特務畢業考：There is/are 總複習", color: "accent",
+      questions: [
+        { q: "___ a computer on the desk.", choices: ["There is", "There are", "It is", "They are"], a: 0, ex: "computer 是單數名詞，用 There is。" },
+        { q: "There ___ not any pencils in the pencil box.", choices: ["is", "are", "do", "does"], a: 1, ex: "pencils 是複數名詞，用 are not。" },
+        { q: "A: How many eggs are there in the box?\nB: There ___ only one.", choices: ["is", "are", "has", "do"], a: 0, ex: "回答的數量是「只有一個」，單數用 is。" },
+        { q: "There is no ___ on the plate.", choices: ["cake", "cakes", "a cake", "an cake"], a: 0, ex: "cake 在這裡當不可數名詞使用，不加 s 也不加冠詞。" },
+        { q: "___ any orange juice in the fridge?\n— No, there isn't.", choices: ["Is there", "Are there", "Do there", "Does there"], a: 0, ex: "orange juice 是不可數名詞，用 Is there。" },
+        { q: "There ___ three geese in the garden.", choices: ["is", "are", "has", "have"], a: 1, ex: "geese 是 goose 的不規則複數形，用 are。" },
+        { q: "My bag is on the chair. ___ is red.", choices: ["There", "It", "They", "There is"], a: 1, ex: "bag 是特定、已知的東西，用代名詞 It 指稱。" },
+        { q: "A: Are there any oxen on the farm?\nB: Yes, ___.", choices: ["there're", "there are", "they are", "it is"], a: 1, ex: "肯定簡答不可縮寫，oxen 是複數，用 there are。" },
+        { q: "There isn't ___ money in my wallet, so I can't buy the toy.", choices: ["some", "any", "a", "no"], a: 1, ex: "否定句中，不可數名詞前面要用 any。" },
+        { q: "How much ___ is there in the pot?\n— There's a lot.", choices: ["soup", "soups", "a soup", "soup's"], a: 0, ex: "soup 是不可數名詞，沒有複數形。" }
       ]
     }
     ]

@@ -9,9 +9,9 @@
 ## 資料位置
  1. D:\claude\Alisa_BigTalent\A04_1(己完成)
  2. D:\claude\Alisa_BigTalent\A04_2(己完成)
- 3. D:\claude\Alisa_BigTalent\A05_1
- 4. D:\claude\Alisa_BigTalent\A05_2
-
+ 3. D:\claude\Alisa_BigTalent\A05_1(己完成)
+ 4. D:\claude\Alisa_BigTalent\A05_2(己完成)
+ 5. D:\claude\Alisa_BigTalent\A06_1(己完成)
 ##佈署
 GitHub Pages
  
